@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Mudau M. Herold - CV FIX PRO | ATS CV Scanner</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand-mini" href="#" aria-label="CV Fix Pro home"><span class="brand-icon">🎓</span><span>CV <b>FIX PRO</b></span></a>
+    <span class="top-note"><span class="live-dot"></span> CV ANALYSIS STUDIO</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-mark">🎓</div>
+      <p class="eyebrow">SMART CAREER TOOLS</p>
+      <h1>CV <span>FIX PRO</span></h1>
+      <p class="tagline">Turn your CV into an interview magnet.</p>
+      <h2>Scan your CV or <span>match it to a specific job.</span></h2>
+      <p class="hero-copy">Get practical feedback on structure, skills, keywords and ATS readability.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Choose a tool">
+      <button class="tab active" data-tab="scan"><span>📄</span><strong>CV SCAN</strong><small>Get your ATS score</small></button>
+      <button class="tab" data-tab="match"><span>🎯</span><strong>JOB MATCH</strong><small>Match to a job ad</small></button>
+    </nav>
+
+    <section class="panel active" id="scan-panel">
+      <div class="upload-card" id="drop-zone">
+        <div class="document-icon">📄</div>
+        <h2>Upload Your CV</h2>
+        <p class="muted">Free ATS scan + instant diagnosis</p>
+        <label class="upload-action" for="cv-file">
+          <span class="folder">📁</span>
+          <strong>TAP TO UPLOAD</strong>
+          <small>PDF only · Maximum 10 MB</small>
+        </label>
+        <input id="cv-file" type="file" accept="application/pdf,.pdf" hidden>
+        <p class="file-status" id="file-status" aria-live="polite">or drag and drop your PDF here</p>
+      </div>
+      <div class="privacy-line"><span>🔒</span> Your CV is analysed in this browser and is not uploaded to a server.</div>
+      <div class="manual-entry">
+        <button class="text-toggle" id="manual-toggle" type="button">Prefer to paste your CV text? <span>＋</span></button>
+        <div id="manual-area" class="hidden">
+          <textarea id="cv-text" placeholder="Paste the full text from your CV here..."></textarea>
+          <button class="gold-button" id="scan-text-btn" type="button">SCAN MY CV</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="match-panel">
+      <div class="match-intro">
+        <div class="target-icon">🎯</div><h2>Match your CV to a job</h2>
+        <p class="muted">See how closely your CV content aligns with a job advertisement.</p>
+      </div>
+      <div class="field-block">
+        <label for="job-title">JOB TITLE <span>(optional)</span></label>
+        <input id="job-title" type="text" placeholder="e.g. Junior Business Analyst">
+      </div>
+      <div class="field-block">
+        <label for="job-description">JOB DESCRIPTION</label>
+        <textarea id="job-description" class="job-textarea" placeholder="Paste the job advert or job description here..."></textarea>
+      </div>
+      <button class="gold-button full" id="match-btn" type="button">MATCH MY CV TO THIS JOB</button>
+      <p class="hint">First upload or paste your CV in the CV Scan tab. Your CV text stays in this browser.</p>
+    </section>
+
+    <section class="results hidden" id="results" aria-live="polite">
+      <div class="results-heading">
+        <div><p class="eyebrow">YOUR CV REPORT</p><h2 id="report-title">CV scan results</h2></div>
+        <button class="outline-button" id="reset-btn" type="button">New scan</button>
+      </div>
+      <div class="score-layout">
+        <div class="score-card">
+          <div class="score-ring" id="score-ring"><div><strong id="score-number">0</strong><span>/ 100</span></div></div>
+          <h3 id="score-label">Analysis complete</h3>
+          <p id="score-summary">Your results are ready.</p>
+        </div>
+        <div class="score-details">
+          <h3>CV quality and ATS readiness breakdown</h3><p class="muted score-benchmark">Recommended benchmark: 65% or higher. This is a CV FIX PRO guideline, not an official ATS pass mark.</p>
+          <div id="score-breakdown"></div>
+        </div>
+      </div>
+      <div class="result-grid">
+        <article class="result-card">
+          <div class="card-heading"><span>✅</span><h3>What looks good</h3></div>
+          <ul id="strengths-list"></ul>
+        </article>
+        <article class="result-card">
+          <div class="card-heading"><span>🛠️</span><h3>What to improve</h3></div>
+          <ul id="issues-list"></ul>
+        </article>
+      </div>
+      <article class="result-card keyword-card" id="keyword-card">
+        <div class="card-heading"><span>🔎</span><h3 id="keyword-heading">Keyword insights</h3></div>
+        <p class="muted" id="keyword-summary"></p>
+        <div id="keyword-chips" class="chips"></div>
+      </article>
+      <div class="report-actions">
+        <button class="gold-button" id="download-btn" type="button">↓ DOWNLOAD REPORT</button>
+        <button class="outline-button" id="copy-btn" type="button">COPY SUMMARY</button>
+      </div>
+      <p class="disclaimer">PDF checks include extracted font-size and image signals. Spelling detection uses a limited common-error list; always proofread manually. This score is an educational estimate based on common CV-writing signals. Different employers and ATS platforms use different rules. Always tailor your CV to the role and check the original job requirements.</p>
+    </section>
+
+
+    <section class="services" id="services">
+      <div class="section-heading">
+        <p class="eyebrow">CV FIX PRO SERVICES</p>
+        <h2>Give your CV a professional upgrade</h2>
+        <p class="muted">Choose the service that suits your next career move.</p>
+      </div>
+      <div class="price-grid">
+        <article class="price-card">
+          <span class="price-icon">📄</span>
+          <h3>CV Only</h3>
+          <p class="price">R55</p>
+          <p class="muted">Professional CV remake and formatting.</p>
+          <a class="gold-button price-link" href="mailto:mutshidziherold0015@gmail.com?subject=CV%20Remake%20Request&body=Hello%20CV%20FIX%20PRO%2C%0A%0AI%20would%20like%20to%20request%20a%20CV%20remake.%0A%0AThank%20you.">REQUEST THIS SERVICE</a>
+        </article>
+        <article class="price-card">
+          <span class="price-icon">✉️</span>
+          <h3>Cover Letter Only</h3>
+          <p class="price">R25</p>
+          <p class="muted">A tailored, professional cover letter.</p>
+          <a class="gold-button price-link" href="mailto:mutshidziherold0015@gmail.com?subject=Cover%20Letter%20Request&body=Hello%20CV%20FIX%20PRO%2C%0A%0AI%20would%20like%20to%20request%20a%20cover%20letter.%0A%0AThank%20you.">REQUEST THIS SERVICE</a>
+        </article>
+        <article class="price-card featured-price">
+          <span class="popular-tag">BEST VALUE</span>
+          <span class="price-icon">⭐</span>
+          <h3>CV + Cover Letter</h3>
+          <p class="price">R80</p>
+          <p class="muted">Get both services together for R80.</p>
+          <a class="gold-button price-link" href="mailto:mutshidziherold0015@gmail.com?subject=CV%20and%20Cover%20Letter%20Bundle&body=Hello%20CV%20FIX%20PRO%2C%0A%0AI%20would%20like%20to%20request%20the%20CV%20and%20cover%20letter%20bundle%20for%20R80.%0A%0AThank%20you.">GET THE BUNDLE</a>
+        </article>
+      </div>
+      <p class="pricing-note">Prices are in South African rand (ZAR). Contact CV FIX PRO to confirm the details and turnaround time before payment.</p>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-copy">
+        <p class="eyebrow">LET'S WORK ON YOUR NEXT OPPORTUNITY</p>
+        <h2>Ready to improve your CV?</h2>
+        <p class="muted">Send an enquiry and let CV FIX PRO help you prepare a professional application.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="contact-button email-button" href="mailto:mutshidziherold0015@gmail.com?subject=CV%20FIX%20PRO%20Enquiry"><span>✉️</span><span><strong>Email us</strong><small>mutshidziherold0015@gmail.com</small></span></a>
+        <a class="contact-button whatsapp-button" href="whatsappto:https://wa.me/27663922273?subject=CV%20FIX%20PRO%20Enquiry"><span>💬</span><span><strong>WhatsApp</strong><small>https://wa.me/27663922273</small></span></a>
+      </div>
+    </section>
+
+    <section class="tips">
+      <div class="tips-heading"><span>✦</span><div><p class="eyebrow">A QUICK CHECKLIST</p><h2>Give your CV a better chance</h2></div></div>
+      <div class="tip-grid">
+        <div class="tip"><b>01</b><strong>Keep it clear</strong><p>Use simple headings and a clean, readable layout.</p></div>
+        <div class="tip"><b>02</b><strong>Use relevant keywords</strong><p>Include skills and phrases that genuinely reflect your experience.</p></div>
+        <div class="tip"><b>03</b><strong>Show your impact</strong><p>Describe achievements with actions, outcomes and numbers where possible.</p></div>
+      </div>
+    </section>
+    <footer class="site-footer"><span>CV <b>FIX PRO</b></span><span>CV remake from R55 · Cover letter from R25 · Bundle R80</span><span class="copyright">Developed by <strong>Mutshidzi Herold Mudau</strong> © 2026</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
